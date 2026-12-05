@@ -1,0 +1,31 @@
+# Course hand-outs (not part of the submission source)
+/Academic ERP Project Usecases.pdf
+/CSE513B_ESD_Project_Deliverables.pdf
+/ESD_Project_UseCase_Allocation.pdf
+/ESD_Project_UML.jpg
+
+# Secrets
+.env
+*.env.local
+backend/src/main/resources/application-secrets.properties
+
+# Java / Maven
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Uploaded photographs (stored on disk, path in DB)
+backend/uploads/
