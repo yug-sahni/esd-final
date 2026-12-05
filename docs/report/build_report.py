@@ -757,7 +757,7 @@ public RoomResponse allocate(Long roomId, Long studentId) {
         "**Student view:** the student sees the allocated room after logging in.",
     ])
     r.screenshot("01_admin_rooms.png", 6.2)
-    r.screenshot("02_allocate_dialog.png", 4.2, 0.8)
+    r.screenshot("02_allocate_dialog.png", 6.2)
     r.screenshot("03_student_home.png", 6.2)
     r.h2("8.3 Exception Flow")
     r.table(["Action", "Result"], [
@@ -769,9 +769,9 @@ public RoomResponse allocate(Long roomId, Long studentId) {
         ("Student calls `/api/rooms`; not logged in", "403 / 401 as JSON"),
         ("Backend stopped, click Refresh", "\u201cCannot reach the server. Is the backend running?\u201d"),
     ], widths=[3.0, 3.3], caption="Exception flow scenarios")
-    r.screenshot("04_forbidden.png", 5.0)
-    r.screenshot("05_conflict_409.png", 4.2, 0.8)
-    r.screenshot("06_api_400.png", 5.0, 0.4)
+    r.screenshot("04_forbidden.png", 5.4)
+    r.screenshot("05_conflict_409.png", 6.2)
+    r.screenshot("06_api_400.png", 4.6, 0.44)
 
     # ------------------------------------------------------------------ 9
     r.h1("9. Testing")
