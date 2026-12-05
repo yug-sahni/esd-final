@@ -5,6 +5,7 @@
 /ESD_Project_UML.jpg
 
 # Secrets
+client_secret*.json
 .env
 *.env.local
 backend/src/main/resources/application-secrets.properties

@@ -4,7 +4,7 @@
 --
 -- Seed / master data. Parent tables are populated before child tables.
 -- The two Google accounts used for the demo are marked "LOGIN ACCOUNT":
--- change those e-mail addresses to the real Gmail IDs before running.
+-- they must be real Google accounts added as test users of the OAuth client.
 -- =====================================================================
 
 USE hostel_erp;
@@ -19,7 +19,7 @@ INSERT INTO departments (department_id, name, capacity) VALUES
 -- ----------------------------- employees -----------------------------
 -- Only employees of the Estate department get the ADMIN role.
 INSERT INTO employees (employee_id, first_name, last_name, email, title, photograph_path, department) VALUES
-    (1, 'Estate',  'Officer', 'estate.admin@example.com',  'Estate Officer',   'uploads/employees/1.jpg', 1),  -- LOGIN ACCOUNT (Admin)
+    (1, 'Estate',  'Officer', 'yugsahni1729@gmail.com',  'Estate Officer',   'uploads/employees/1.jpg', 1),  -- LOGIN ACCOUNT (Admin)
     (2, 'Ramesh',  'Kumar',   'ramesh.kumar@example.com',  'Warden',           'uploads/employees/2.jpg', 1),
     (3, 'Sunita',  'Rao',     'sunita.rao@example.com',    'Registrar',        'uploads/employees/3.jpg', 2),
     (4, 'Arjun',   'Mehta',   'arjun.mehta@example.com',   'Accounts Officer', 'uploads/employees/4.jpg', 3);
@@ -34,7 +34,7 @@ INSERT INTO domains (domain_id, program, batch, capacity, qualification) VALUES
 
 -- ------------------------------ students -----------------------------
 INSERT INTO students (student_id, roll_number, first_name, last_name, email, photograph_path, cgpa, total_credits, graduation_year, domain) VALUES
-    (1,  'MT2026118',  'Yug',      'Sahni',     'student.user@example.com',  'uploads/students/1.jpg',  8.50, 24, 2028, 1),  -- LOGIN ACCOUNT (Normal User)
+    (1,  'MT2026118',  'Yug',      'Sahni',     'yugnitasha@gmail.com',  'uploads/students/1.jpg',  8.50, 24, 2028, 1),  -- LOGIN ACCOUNT (Normal User)
     (2,  'MT2026001',  'Aarav',    'Sharma',    'aarav.sharma@example.com',   'uploads/students/2.jpg',  8.10, 24, 2028, 1),
     (3,  'MT2026002',  'Diya',     'Patel',     'diya.patel@example.com',     'uploads/students/3.jpg',  9.05, 24, 2028, 1),
     (4,  'MT2026005',  'Vihaan',   'Reddy',     'vihaan.reddy@example.com',   'uploads/students/4.jpg',  7.60, 20, 2028, 1),
