@@ -442,9 +442,41 @@ def git_history():
     return [line.split("|", 2) for line in out.strip().splitlines()]
 
 
+def find_logo():
+    """University logo (kept locally, git-ignored): docs/report/screenshots/*logo*.png"""
+    return next(iter(sorted(SHOT_DIR.glob("*[Ll]ogo*.png"))), None)
+
+
 def cover(r):
     d = r.doc
-    # logo placeholder box
+    logo = find_logo()
+
+    def line(text, size=12, bold=False, before=0, after=4, italic=False):
+        q = d.add_paragraph()
+        q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        q.paragraph_format.space_before = Pt(before)
+        q.paragraph_format.space_after = Pt(after)
+        rn = q.add_run(text)
+        set_font(rn, size=size, bold=bold, italic=italic)
+        return q
+
+    if logo:
+        # the logo already carries the institute name
+        q = d.add_paragraph()
+        q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        q.paragraph_format.space_before = Pt(24)
+        q.paragraph_format.space_after = Pt(18)
+        q.add_run().add_picture(str(logo), width=Inches(4.2))
+        line("CSE513B Enterprise Software Development", 12, before=4)
+    else:
+        cover_placeholder(r)
+        line("International Institute of Information Technology Bangalore", 14, True, before=18)
+        line("CSE513B Enterprise Software Development", 12, before=4)
+    cover_rest(r, line)
+
+
+def cover_placeholder(r):
+    d = r.doc
     t = d.add_table(rows=1, cols=1)
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -461,17 +493,9 @@ def cover(r):
     rr = par.add_run("[ University Logo ]")
     set_font(rr, size=12, italic=True, color="999999")
 
-    def line(text, size=12, bold=False, before=0, after=4, italic=False):
-        q = d.add_paragraph()
-        q.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        q.paragraph_format.space_before = Pt(before)
-        q.paragraph_format.space_after = Pt(after)
-        rn = q.add_run(text)
-        set_font(rn, size=size, bold=bold, italic=italic)
-        return q
 
-    line("International Institute of Information Technology Bangalore", 14, True, before=18)
-    line("CSE513B Enterprise Software Development", 12, before=4)
+def cover_rest(r, line):
+    d = r.doc
     line("Mini Project Report", 14, True, before=40)
     line("Academic ERP", 14, True, before=18, after=0)
     line("Use Case 7.1: Student Hostel Room Allocation", 14, True, after=40)

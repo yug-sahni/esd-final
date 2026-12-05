@@ -32,3 +32,5 @@ Thumbs.db
 backend/uploads/
 docs/report/figures/*.html
 __pycache__/
+# University logo (local only, not pushed)
+docs/report/screenshots/*[Ll]ogo*
