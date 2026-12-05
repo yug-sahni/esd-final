@@ -9,6 +9,7 @@ import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -60,14 +61,19 @@ public class GlobalExceptionHandler {
         return buildWithFields("Validation failed", fieldErrors, req);
     }
 
-    /** Constraint on a @RequestParam / @PathVariable failed (e.g. floor = -1). */
+    /**
+     * Constraint on a @RequestParam / @PathVariable failed (e.g. floor = -1). When a handler has
+     * such constraints, Spring also reports @Valid body errors here (as FieldErrors).
+     */
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<ErrorResponse> handleParamValidation(HandlerMethodValidationException ex, HttpServletRequest req) {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         ex.getParameterValidationResults().forEach(result -> {
-            String name = result.getMethodParameter().getParameterName();
-            result.getResolvableErrors()
-                    .forEach(err -> fieldErrors.putIfAbsent(name, err.getDefaultMessage()));
+            String paramName = result.getMethodParameter().getParameterName();
+            result.getResolvableErrors().forEach(err -> {
+                String name = err instanceof FieldError fe ? fe.getField() : paramName;
+                fieldErrors.putIfAbsent(name, err.getDefaultMessage());
+            });
         });
         return buildWithFields("Validation failed", fieldErrors, req);
     }
