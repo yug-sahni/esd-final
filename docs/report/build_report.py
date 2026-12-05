@@ -486,8 +486,32 @@ def cover(r):
     line("December 2026", 12, True, before=30)
 
 
+def acknowledgement(r):
+    """Unnumbered page after the cover (same section as the cover, so it has no page number)."""
+    title = r.doc.add_paragraph()
+    title.paragraph_format.page_break_before = True
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.space_after = Pt(18)
+    set_font(title.add_run("Acknowledgement"), size=14, bold=True)
+    r.p("I would like to express my sincere gratitude to **Prof. Sumanth S** for his guidance throughout the "
+        "course CSE513B Enterprise Software Development. The concepts covered in class, from layered "
+        "enterprise architecture and object-relational mapping to database design best practices, formed the "
+        "foundation of this project.")
+    r.p("I am also thankful to the teaching assistants for their support and feedback during the course, and to "
+        "the International Institute of Information Technology Bangalore for providing the environment and "
+        "resources that made this work possible.")
+    r.p("Finally, I thank my family and friends for their constant encouragement.")
+    for text, before in (("Yug Sahni", 48), ("MT2026118", 0), ("December 2026", 0)):
+        q = r.doc.add_paragraph()
+        q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        q.paragraph_format.space_before = Pt(before)
+        q.paragraph_format.space_after = Pt(0)
+        set_font(q.add_run(text), size=12, bold=(text == "Yug Sahni"))
+
+
 def build(r, figs):
     cover(r)
+    acknowledgement(r)
     r.start_numbered_section()
     r.toc()
 
@@ -544,7 +568,7 @@ def build(r, figs):
         "service (business rules and transactions) and a repository (database access). Entities are converted "
         "to DTOs by a mapper, so database entities are never sent to the browser. Any exception is turned into a "
         "uniform JSON error by a single global exception handler.")
-    r.image(figs["architecture"], "Architecture of the system", width=5.3)
+    r.image(figs["architecture"], "Architecture of the system", width=4.2)
     # ------------------------------------------------------------------ 3
     r.h1("3. Authentication and Role-Based Access Control")
     r.h2("3.1 Roles")
@@ -668,13 +692,10 @@ public RoomResponse allocate(Long roomId, Long studentId) {
     r.p("Two estate employees may work at the same time. Every change first locks the room row with a pessimistic "
         "write lock (`findByIdForUpdate`), so the second request waits and then sees the new state, returning a "
         "409 instead of a double allocation. A move locks both rooms in id order to avoid deadlocks, and the "
-        "unique constraint on `hostel.student_id` is a final safety net at the database level.")
-    r.h2("5.4 Filtering")
-    r.p("The room list accepts any combination of filters. Each filter is a JPA `Specification` "
-        "(`available`, `onFloor`, `inHostel`, `matches`) that is combined with `Specification.allOf`, so no query "
-        "has to be written per combination. An entity graph fetches the student and domain in the same query to "
-        "avoid the N+1 problem.")
-    r.h2("5.5 REST API")
+        "unique constraint on `hostel.student_id` is a final safety net at the database level. Filters are JPA "
+        "`Specification`s combined with `Specification.allOf`, and an entity graph loads each room's student in "
+        "the same query (no N+1 problem).")
+    r.h2("5.4 REST API")
     r.table(["Method", "URL", "Role", "Purpose"], [
         ("GET", "/api/auth/me", "any", "Current user and role"),
         ("GET", "/api/rooms?status=&floor=&hostel=&search=", "Admin", "List and filter rooms, with counts"),
@@ -718,9 +739,6 @@ public RoomResponse allocate(Long roomId, Long studentId) {
         "JSON into an `ApiError`), authentication state (`AuthContext`, `ProtectedRoute`), pages (`LoginPage`, "
         "`AdminRoomsPage`, `StudentHomePage`, `ForbiddenPage`, `NotFoundPage`) and components (`RoomFilters`, "
         "`RoomTable`, `AllocationDialog`, `TransferDialog`, `VacateDialog`, `Toast`, `ErrorAlert`).")
-    r.p("The admin page reloads the list after each change, shows summary cards (total, available, allocated) and "
-        "ignores out-of-date responses when filters change quickly. Dialogs stay open on an error and show the "
-        "server\u2019s message, so the user can correct the input.")
 
     # ------------------------------------------------------------------ 8
     r.h1("8. Demonstration")
