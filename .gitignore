@@ -35,3 +35,4 @@ __pycache__/
 # University logo (local only, not pushed)
 docs/report/screenshots/*[Ll]ogo*
 docs/report/*.docx
+docs/report/build_report.py
