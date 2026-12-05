@@ -493,7 +493,7 @@ def acknowledgement(r):
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title.paragraph_format.space_after = Pt(18)
     set_font(title.add_run("Acknowledgement"), size=14, bold=True)
-    r.p("I would like to express my sincere gratitude to **Prof. Sumanth S** for his guidance throughout the "
+    r.p("I would like to express my sincere gratitude to **Prof. Sumanth S** for the guidance provided throughout the "
         "course CSE513B Enterprise Software Development. The concepts covered in class, from layered "
         "enterprise architecture and object-relational mapping to database design best practices, formed the "
         "foundation of this project.")
