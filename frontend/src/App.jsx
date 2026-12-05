@@ -6,6 +6,7 @@ import AdminRoomsPage from './pages/AdminRoomsPage';
 import LoginPage from './pages/LoginPage';
 import ForbiddenPage from './pages/ForbiddenPage';
 import NotFoundPage from './pages/NotFoundPage';
+import StudentHomePage from './pages/StudentHomePage';
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -27,6 +28,14 @@ export default function App() {
             element={
               <ProtectedRoute role="ADMIN">
                 <AdminRoomsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student"
+            element={
+              <ProtectedRoute role="STUDENT">
+                <StudentHomePage />
               </ProtectedRoute>
             }
           />
