@@ -30,3 +30,4 @@ Thumbs.db
 
 # Uploaded photographs (stored on disk, path in DB)
 backend/uploads/
+docs/report/figures/*.html
