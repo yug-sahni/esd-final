@@ -36,3 +36,5 @@ __pycache__/
 docs/report/screenshots/*[Ll]ogo*
 docs/report/*.docx
 docs/report/build_report.py
+docs/report/figures/
+docs/report/screenshots/
