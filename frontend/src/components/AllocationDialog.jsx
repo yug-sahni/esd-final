@@ -100,6 +100,9 @@ export default function AllocationDialog({ room, mode, onClose, onDone }) {
                 onBlur={() => setTouched(true)}
                 size={Math.min(8, Math.max(visible.length, 2))}
               >
+                {/* Matches the empty value. Without it React marks the first student as selected,
+                    and clicking that student would not fire onChange. */}
+                <option value="" hidden disabled />
                 {visible.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.rollNumber} · {s.fullName} · {s.domain}
