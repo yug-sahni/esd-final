@@ -48,7 +48,7 @@ SCREENSHOTS = {
     "01_admin_rooms.png": "Estate Admin: all rooms with the occupant or 'Available', summary cards and filters",
     "02_allocate_dialog.png": "Allocate dialog: searching and selecting a student without a room",
     "03_student_home.png": "Normal User (student) view: own profile, allocated room and available rooms",
-    "04_forbidden.png": "A student opening the admin page is shown the 403 'Access denied' page",
+    "04_forbidden.png": "A student opening /admin/rooms is redirected to the 403 page: 'You do not have permission to view this page'",
     "05_conflict_409.png": "Exception flow: room already allocated from another tab (HTTP 409 shown in the dialog)",
     "06_api_400.png": "Exception flow: an invalid filter value returns a JSON 400 error, not a 500",
 }
