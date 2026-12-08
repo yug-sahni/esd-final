@@ -521,7 +521,7 @@ INSERT INTO departments (department_id, name, capacity) VALUES
 -- ----------------------------- employees -----------------------------
 -- Only employees of the Estate department get the ADMIN role.
 INSERT INTO employees (employee_id, first_name, last_name, email, title, photograph_path, department) VALUES
-    (1, &#x27;Estate&#x27;,  &#x27;Officer&#x27;, &#x27;yugsahni1729@gmail.com&#x27;,  &#x27;Estate Officer&#x27;,   &#x27;uploads/employees/1.jpg&#x27;, 1),  -- LOGIN ACCOUNT (Admin)
+    (1, &#x27;Estate&#x27;,  &#x27;Officer&#x27;, &#x27;estate.admin@example.com&#x27;,  &#x27;Estate Officer&#x27;,   &#x27;uploads/employees/1.jpg&#x27;, 1),  -- LOGIN ACCOUNT (Admin)
     (2, &#x27;Ramesh&#x27;,  &#x27;Kumar&#x27;,   &#x27;ramesh.kumar@example.com&#x27;,  &#x27;Warden&#x27;,           &#x27;uploads/employees/2.jpg&#x27;, 1),
     (3, &#x27;Sunita&#x27;,  &#x27;Rao&#x27;,     &#x27;sunita.rao@example.com&#x27;,    &#x27;Registrar&#x27;,        &#x27;uploads/employees/3.jpg&#x27;, 2),
     (4, &#x27;Arjun&#x27;,   &#x27;Mehta&#x27;,   &#x27;arjun.mehta@example.com&#x27;,   &#x27;Accounts Officer&#x27;, &#x27;uploads/employees/4.jpg&#x27;, 3);
@@ -536,7 +536,7 @@ INSERT INTO domains (domain_id, program, batch, capacity, qualification) VALUES
 
 -- ------------------------------ students -----------------------------
 INSERT INTO students (student_id, roll_number, first_name, last_name, email, photograph_path, cgpa, total_credits, graduation_year, domain) VALUES
-    (1,  &#x27;MT2026118&#x27;,  &#x27;Yug&#x27;,      &#x27;Sahni&#x27;,     &#x27;yugnitasha@gmail.com&#x27;,  &#x27;uploads/students/1.jpg&#x27;,  8.50, 24, 2028, 1),  -- LOGIN ACCOUNT (Normal User)
+    (1,  &#x27;MT2026118&#x27;,  &#x27;Yug&#x27;,      &#x27;Sahni&#x27;,     &#x27;student.user@example.com&#x27;,  &#x27;uploads/students/1.jpg&#x27;,  8.50, 24, 2028, 1),  -- LOGIN ACCOUNT (Normal User)
     (2,  &#x27;MT2026001&#x27;,  &#x27;Aarav&#x27;,    &#x27;Sharma&#x27;,    &#x27;aarav.sharma@example.com&#x27;,   &#x27;uploads/students/2.jpg&#x27;,  8.10, 24, 2028, 1),
     (3,  &#x27;MT2026002&#x27;,  &#x27;Diya&#x27;,     &#x27;Patel&#x27;,     &#x27;diya.patel@example.com&#x27;,     &#x27;uploads/students/3.jpg&#x27;,  9.05, 24, 2028, 1),
     (4,  &#x27;MT2026005&#x27;,  &#x27;Vihaan&#x27;,   &#x27;Reddy&#x27;,     &#x27;vihaan.reddy@example.com&#x27;,   &#x27;uploads/students/4.jpg&#x27;,  7.60, 20, 2028, 1),

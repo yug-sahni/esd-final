@@ -9,6 +9,7 @@ Usage:  python docs/database-design/build_pdf.py
 Needs Microsoft Edge or Google Chrome (headless print-to-pdf).
 """
 import html
+import re
 import pathlib
 import shutil
 import subprocess
@@ -169,8 +170,20 @@ def schema_diagram():
 
 
 # --------------------------------------------------------------------------- HTML
+def mask_login_emails(text):
+    """The demo login accounts are real Gmail addresses; the document shows placeholders instead."""
+    def line_mask(line):
+        if "@gmail.com" not in line:
+            return line
+        placeholder = ("estate.admin@example.com" if "(Admin)" in line
+                       else "student.user@example.com" if "(Normal User)" in line
+                       else "user@example.com")
+        return re.sub(r"[\w.+-]+@gmail\.com", placeholder, line)
+    return "\n".join(line_mask(l) for l in text.split("\n"))
+
+
 def sql_block(number, name):
-    text = (DB_DIR / name).read_text(encoding="utf-8")
+    text = mask_login_emails((DB_DIR / name).read_text(encoding="utf-8"))
     return f'<h3>4.{number} <code>{name}</code></h3>\n<pre>{html.escape(text)}</pre>'
 
 
