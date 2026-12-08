@@ -36,7 +36,7 @@ Frontend (`frontend/src`): `api/` (HTTP), `context/AuthContext.jsx` (current use
 5. Test: add a case in `RoomControllerIntegrationTest.ViewAndFilter`.
 
 ### 2. Add a column to rooms (e.g. `room_type` SINGLE/DOUBLE)
-1. DB: new `database/alter_hostel_erp_room_type.sql` with `ALTER TABLE hostel ADD COLUMN room_type VARCHAR(10) NOT NULL DEFAULT 'SINGLE'` plus a CHECK. Update `insert_*.sql` and the design PDF (`docs/database-design/build_pdf.py`).
+1. DB: new `database/alter_hostel_erp_room_type.sql` with `ALTER TABLE hostel ADD COLUMN room_type VARCHAR(10) NOT NULL DEFAULT 'SINGLE'` plus a CHECK. Update `insert_*.sql` and the design PDF (`docs/database-design/Database_Design_MT2026118.pdf`).
 2. `entity/HostelRoom.java`: add the field. Otherwise `validate` fails at startup, which is a useful safety net.
 3. `dto/RoomResponse.java` + `mapper/HostelMapper.toRoomResponse`: expose it.
 4. `components/RoomTable.jsx`: add a column.

@@ -38,3 +38,6 @@ docs/report/*.docx
 docs/report/build_report.py
 docs/report/figures/
 docs/report/screenshots/
+# Database design: only the PDF is published (build script, template and HTML stay local)
+docs/database-design/*
+!docs/database-design/Database_Design_MT2026118.pdf
