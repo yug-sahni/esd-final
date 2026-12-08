@@ -3,6 +3,7 @@
 **Course:** CSE513B Enterprise Software Development – Mini Project
 **Roll No:** MT2026118
 **Use case:** 7.1 Student Hostel Room Allocation
+**GitHub repository:** <https://github.com/yug-sahni/esd-final>
 
 > Allow the employee of estate to login and view all rooms. The list of rooms should display to whom
 > the room is allocated or if it's available. The available rooms can be allocated to a particular
