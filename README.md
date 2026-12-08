@@ -9,6 +9,11 @@
 > student, or a present allocation may be modified. Allow the filtration of rooms by various criteria
 > such as availability, floor etc.
 
+## Documents
+
+- **Project Report (PDF):** [docs/report/Project_Report_MT2026118.pdf](docs/report/Project_Report_MT2026118.pdf)
+- **Database Design (PDF):** [docs/database-design/Database_Design_MT2026118.pdf](docs/database-design/Database_Design_MT2026118.pdf)
+
 ## Tech stack
 
 | Layer     | Technology                                               |
@@ -31,7 +36,8 @@
 database/   SQL scripts: create_*, alter_* (FKs, checks, indexes), insert_* (seed), drop_*
 backend/    Spring Boot application (controller / service / repository / entity / dto / mapper / exception / security)
 frontend/   React application (Vite)
-docs/       database-design/Database_Design_MT2026118.pdf, DEMO_GUIDE.md, CHANGE_GUIDE.md
+docs/       report/Project_Report_MT2026118.pdf, database-design/Database_Design_MT2026118.pdf,
+            DEMO_GUIDE.md, CHANGE_GUIDE.md
 ```
 
 ## Deliverables map
@@ -39,8 +45,9 @@ docs/       database-design/Database_Design_MT2026118.pdf, DEMO_GUIDE.md, CHANGE
 | Deliverable | Where |
 |---|---|
 | #1 Software: frontend, backend, Google OAuth + RBAC, validation, no 500s | `frontend/`, `backend/`, tests in `backend/src/test` |
-| #2 Database design (single PDF) | `docs/database-design/Database_Design_MT2026118.pdf`, scripts in `database/` |
+| #2 Database design (single PDF) | [Database_Design_MT2026118.pdf](docs/database-design/Database_Design_MT2026118.pdf), scripts in `database/` |
 | #3 Demo: normal flow, exception flow, OAuth roles, where to change what | `docs/DEMO_GUIDE.md`, `docs/CHANGE_GUIDE.md` |
+| Project report (PDF) | [Project_Report_MT2026118.pdf](docs/report/Project_Report_MT2026118.pdf) |
 
 ## Running locally
 
