@@ -169,9 +169,18 @@ def schema_diagram():
 
 
 # --------------------------------------------------------------------------- HTML
-def sql_block(name):
+def sql_block(number, name):
     text = (DB_DIR / name).read_text(encoding="utf-8")
-    return f'<h3 class="file">{name}</h3>\n<pre>{html.escape(text)}</pre>'
+    return f'<h3>4.{number} <code>{name}</code></h3>\n<pre>{html.escape(text)}</pre>'
+
+
+def cover_logo():
+    """Institute logo for the cover, kept locally with the report screenshots (git-ignored).
+    Without it the cover shows the institute name as text, like the report."""
+    logo = next(iter(sorted((HERE.parent / "report" / "screenshots").glob("*[Ll]ogo*.png"))), None)
+    if logo:
+        return f'  <p class="logo"><img src="../report/screenshots/{logo.name}" alt="Institute logo"></p>'
+    return '  <p class="inst">International Institute of Information Technology Bangalore</p>'
 
 
 def build_html():
@@ -179,7 +188,8 @@ def build_html():
     return (template
             .replace("{{CLASS_DIAGRAM}}", class_diagram())
             .replace("{{SCHEMA_DIAGRAM}}", schema_diagram())
-            .replace("{{SCRIPTS}}", "\n".join(sql_block(s) for s in SCRIPTS)))
+            .replace("{{LOGO}}", cover_logo())
+            .replace("{{SCRIPTS}}", "\n".join(sql_block(i, s) for i, s in enumerate(SCRIPTS, 1))))
 
 
 def find_browser():
